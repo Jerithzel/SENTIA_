@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="favicon_SENTIA.png">
+
+    <title>SENTIA</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<section class="intro">
+
+    <video
+        id="introVideo"
+        autoplay
+        muted
+        playsinline>
+
+        <source src="assets/video/inicio.mp4" type="video/mp4">
+
+        Tu navegador no soporta video.
+
+    </video>
+
+    <div class="overlay"></div>
+
+    <button id="startButton">
+
+        COMENZAR
+
+    </button>
+
+</section>
+
+<script>
+
+const video = document.getElementById("introVideo");
+
+const boton = document.getElementById("startButton");
+
+video.onended = () =>{
+
+    boton.classList.add("mostrar");
+
+}
+
+boton.addEventListener("click",()=>{
+
+    document.body.classList.add("salida");
+
+    setTimeout(()=>{
+
+        window.location.href="contenido.html";
+
+    },800);
+
+});
+
+</script>
+
+</body>
+
+</html>

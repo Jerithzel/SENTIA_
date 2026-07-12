@@ -1,0 +1,810 @@
+/*==============================
+RESET
+==============================*/
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    width:100%;
+    height:100vh;
+
+    overflow:hidden;
+
+    background:#090909;
+
+    font-family:'Inter',sans-serif;
+
+    color:white;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    position:relative;
+
+}
+
+/*==============================
+LUZ DE FONDO
+==============================*/
+
+.background-light{
+
+    position:absolute;
+
+    width:900px;
+    height:900px;
+
+    background:#9B2335;
+
+    border-radius:50%;
+
+    filter:blur(250px);
+
+    opacity:.10;
+
+    animation:pulse 8s ease-in-out infinite;
+
+}
+
+/*==============================
+CONTENEDOR PRINCIPAL
+==============================*/
+
+.container{
+
+    position:relative;
+
+    z-index:2;
+
+    width:90%;
+    max-width:1500px;
+
+    height:90vh;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+}
+
+/*==============================
+VISOR DEL CUERPO
+==============================*/
+
+.viewer{
+
+    width:65%;
+
+    height:100%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+/* Aquí aparecerá el SVG */
+
+#viewer{
+
+    position:relative;
+
+    display:inline-block;
+
+}
+
+#viewer img{
+
+    display:block;
+
+    width:auto;
+
+    max-width:75%;
+
+    max-height:85vh;
+
+    height:auto;
+
+}
+
+/*==============================
+PANEL DERECHO
+==============================*/
+
+.info-panel{
+
+    width:34%;
+
+    min-width:420px;
+
+    max-width:480px;
+
+}
+
+/*==============================
+TÍTULO
+==============================*/
+
+.info-panel h1{
+
+    font-family:'Cormorant Garamond',serif;
+
+    font-size:3rem;
+
+    font-weight:500;
+
+    margin-bottom:25px;
+
+}
+
+/*==============================
+PÁRRAFO
+==============================*/
+
+.info-panel p{
+
+    color:#D0D0D0;
+
+    line-height:1.8;
+
+    font-size:1rem;
+
+}
+
+/*==============================
+ANIMACIÓN
+==============================*/
+
+@keyframes pulse{
+
+    0%{
+
+        transform:scale(1);
+
+        opacity:.08;
+
+    }
+
+    50%{
+
+        transform:scale(1.15);
+
+        opacity:.14;
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+        opacity:.08;
+
+    }
+
+}
+
+/*====================================
+HALO DETRÁS DEL CUERPO
+====================================*/
+
+.viewer{
+
+    position:relative;
+
+}
+
+.viewer::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:420px;
+    height:620px;
+
+    border-radius:50%;
+
+    background:radial-gradient(circle,
+        rgba(155,35,53,.30) 0%,
+        rgba(155,35,53,.12) 40%,
+        transparent 75%
+    );
+
+    filter:blur(60px);
+
+    animation:haloPulse 6s ease-in-out infinite;
+
+}
+
+/*====================================
+APARICIÓN DEL CUERPO
+====================================*/
+
+#viewer img{
+
+    opacity:0;
+
+    transform:scale(.92);
+
+    animation:bodyAppear 1.8s ease forwards;
+
+}
+
+/*====================================
+RESPIRACIÓN
+====================================*/
+
+#viewer img.ready{
+
+    animation:
+
+    bodyAppear 1.5s ease forwards,
+
+    breathing 6s ease-in-out infinite 1.6s;
+
+}
+
+/*====================================
+PANEL
+====================================*/
+
+.info-panel{
+
+    opacity:0;
+
+    transform:translateX(40px);
+
+    animation:panelAppear 1s ease forwards;
+
+    animation-delay:1.2s;
+
+}
+
+/*====================================
+ANIMACIONES
+====================================*/
+
+@keyframes bodyAppear{
+
+    from{
+
+        opacity:0;
+
+        transform:scale(.90);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+}
+
+@keyframes breathing{
+
+    0%{
+
+        transform:translateY(0px) scale(1);
+
+    }
+
+    50%{
+
+        transform:translateY(-4px) scale(1.008);
+
+    }
+
+    100%{
+
+        transform:translateY(0px) scale(1);
+
+    }
+
+}
+
+@keyframes haloPulse{
+
+    0%{
+
+        transform:scale(1);
+
+        opacity:.18;
+
+    }
+
+    50%{
+
+        transform:scale(1.08);
+
+        opacity:.28;
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+        opacity:.18;
+
+    }
+
+}
+
+@keyframes panelAppear{
+
+    from{
+
+        opacity:0;
+
+        transform:translateX(40px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateX(0);
+
+    }
+
+}
+
+/*=========================
+CONTENEDOR DE ESTRELLAS
+==========================*/
+
+#points-container{
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+}
+
+/*=========================
+ESTRELLAS
+==========================*/
+
+.point{
+
+    position:absolute;
+
+    width:10px;
+    height:10px;
+
+    transform:translate(-50%,-50%);
+
+    border-radius:50%;
+
+    background:#ECECEC;
+
+    cursor:pointer;
+
+    pointer-events:auto;
+
+    transition:
+        transform .25s ease,
+        background .25s ease,
+        box-shadow .25s ease,
+        opacity .5s ease;
+
+    animation:pulsePoint 4s ease-in-out infinite;
+
+}
+
+.point::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+    top:50%;
+
+    width:24px;
+    height:24px;
+
+    transform:translate(-50%,-50%);
+
+    border-radius:50%;
+
+    background:rgba(198,46,70,.18);
+
+    filter:blur(8px);
+
+    opacity:0;
+
+    transition:.3s;
+
+}
+
+.point:hover{
+
+    background:white;
+
+    transform:translate(-50%,-50%) scale(1.5);
+
+    box-shadow:
+        0 0 10px rgba(255,255,255,.8);
+
+}
+
+.point:hover::before{
+
+    opacity:1;
+
+}
+
+.point.active{
+
+    background:#C62E46;
+
+    transform:translate(-50%,-50%) scale(1.45);
+
+    box-shadow:
+        0 0 18px rgba(198,46,70,.7);
+
+}
+
+.point.active::before{
+
+    opacity:1;
+
+}
+
+/* brillo */
+
+.point::before{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+    top:50%;
+
+    width:26px;
+    height:26px;
+
+    transform:translate(-50%,-50%);
+
+    border-radius:50%;
+
+    background:radial-gradient(circle,
+        rgba(198,46,70,.45) 0%,
+        rgba(198,46,70,.18) 45%,
+        transparent 75%
+    );
+
+    filter:blur(6px);
+
+    opacity:.35;
+
+    z-index:-1;
+
+    transition:.35s;
+
+}
+
+.point::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:50%;
+    top:50%;
+
+    width:3px;
+    height:20px;
+
+    background:white;
+
+    transform:translate(-50%,-50%);
+
+    border-radius:20px;
+
+    opacity:.85;
+
+}
+
+/* Hover */
+
+.point:hover{
+
+    transform:translate(-50%,-50%) scale(1.8);
+
+    background:#FFD9DE;
+
+    box-shadow:
+
+        0 0 12px white,
+
+        0 0 28px #C62E46,
+
+        0 0 60px rgba(198,46,70,.8);
+
+}
+
+.point:hover::before{
+
+    opacity:1;
+
+}
+
+/* Visitado */
+
+.point.active{
+
+    transform:translate(-50%,-50%) scale(2);
+
+    background:white;
+
+    box-shadow:
+
+        0 0 18px white,
+
+        0 0 35px #C62E46,
+
+        0 0 75px rgba(198,46,70,.9);
+
+}
+
+@keyframes starBreath{
+
+    0%{
+
+        transform:translate(-50%,-50%) scale(1);
+
+    }
+
+    50%{
+
+        transform:translate(-50%,-50%) scale(1.18);
+
+    }
+
+    100%{
+
+        transform:translate(-50%,-50%) scale(1);
+
+    }
+
+}
+
+@keyframes pulsePoint{
+
+    0%{
+
+        transform:translate(-50%,-50%) scale(1);
+
+    }
+
+    50%{
+
+        transform:translate(-50%,-50%) scale(1.08);
+
+    }
+
+    100%{
+
+        transform:translate(-50%,-50%) scale(1);
+
+    }
+
+}
+
+.info-box{
+
+    margin-top:35px;
+
+    padding:28px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    background:rgba(255,255,255,.02);
+
+    backdrop-filter:blur(8px);
+
+    border-radius:18px;
+
+}
+
+.info-box h2{
+
+    font-size:2.3rem;
+
+    line-height:1.15;
+
+    word-break:break-word;
+
+}
+
+.info-box h3{
+
+    margin-top:25px;
+
+    margin-bottom:8px;
+
+    color:#C62E46;
+
+    font-size:.9rem;
+
+    letter-spacing:2px;
+
+    text-transform:uppercase;
+
+}
+
+.info-box p{
+
+    color:#D8D8D8;
+
+    line-height:1.7;
+
+}
+
+#sensibilidad{
+
+    margin-top:8px;
+
+    color:#C62E46;
+
+    font-size:1.3rem;
+
+    letter-spacing:5px;
+
+}
+
+/*====================================
+TRANSICIÓN DEL PANEL
+====================================*/
+
+.info-box{
+
+    transition:
+        opacity .30s ease,
+        transform .30s ease;
+
+}
+
+.info-box.hide{
+
+    opacity:0;
+
+    transform:translateY(12px);
+
+}
+
+/*=========================
+MODO CALIBRACIÓN
+==========================*/
+
+#debug-panel{
+
+    position:fixed;
+
+    top:20px;
+
+    right:20px;
+
+    width:180px;
+
+    padding:18px;
+
+    background:#101010;
+
+    color:white;
+
+    border:1px solid rgba(255,255,255,.15);
+
+    border-radius:14px;
+
+    font-size:.9rem;
+
+    z-index:9999;
+
+    line-height:1.8;
+
+    font-family:monospace;
+
+}
+
+.categoria{
+
+    color:#C62E46;
+
+    text-transform:uppercase;
+
+    letter-spacing:3px;
+
+    font-size:.8rem;
+
+    margin-bottom:12px;
+
+}.categoria{
+
+    color:#C62E46;
+
+    text-transform:uppercase;
+
+    letter-spacing:3px;
+
+    font-size:.8rem;
+
+    margin-bottom:12px;
+
+}
+
+.linea{
+
+    width:100%;
+
+    height:1px;
+
+    background:rgba(255,255,255,.08);
+
+    margin:22px 0;
+
+}
+
+.nota{
+
+    margin-top:28px;
+
+    font-size:.85rem;
+
+    color:#9F9F9F;
+
+    line-height:1.6;
+
+    border-left:2px solid #C62E46;
+
+    padding-left:14px;
+
+}
+
+.info-box h2{
+
+    font-size:2rem;
+
+    font-weight:300;
+
+    letter-spacing:1px;
+
+}
+
+#sensibilidad{
+
+    display:flex;
+
+    gap:6px;
+
+    margin-top:10px;
+
+}
+
+#sensibilidad span{
+
+    font-size:1.35rem;
+
+    color:#C62E46;
+
+}

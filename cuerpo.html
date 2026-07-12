@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="favicon_SENTIA.png">
+
+
+    <title>Exploración del cuerpo</title>
+
+    <link rel="stylesheet" href="css/cuerpo.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="background-light"></div>
+
+<button id="btn-back">
+
+    <span>◀</span>
+
+</button>
+
+<main class="container">
+
+    <section class="viewer">
+
+        <div id="viewer">
+
+            <div id="points-container"></div>
+
+        </div>
+
+    </section>
+
+    <aside class="info-panel">
+
+        <h1 id="titulo-anatomia"></h1>
+
+        <div class="info-box">
+
+            <p class="categoria">
+                MAPA DE SENSIBILIDAD
+            </p>
+
+            <h2 id="zona-titulo">
+                Selecciona una zona
+            </h2>
+
+            <div class="linea"></div>
+
+            <h3>Descripción</h3>
+
+            <p id="zona-descripcion">
+                Haz clic sobre un punto para comenzar.
+            </p>
+
+            <div class="linea"></div>
+
+            <h3>Dato interesante</h3>
+
+            <p id="zona-curiosidad"></p>
+
+            <div class="linea"></div>
+
+            <h3>Nivel de sensibilidad</h3>
+
+            <div id="sensibilidad"></div>
+
+            <p class="nota">
+                La sensibilidad varía entre personas.
+            </p>
+
+        </div>
+
+    </aside>
+
+</main>
+
+<script src="data/contenido.js"></script>
+<script src="data/mujer.js"></script>
+<script src="data/hombre.js"></script>
+<script src="data/contenido-mujer.js"></script>
+<script src="data/contenido-hombre.js"></script>
+<script src="js/cuerpo.js"></script>
+
+</body>
+
+</html>
